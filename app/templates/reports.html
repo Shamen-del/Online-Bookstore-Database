@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h2>Reports</h2>{% for title,rows in reports %}<h3>{{title}}</h3>
+{% if rows %}<table><tr>{% for k in rows[0] %}<th>{{k.replace('_',' ')}}{% endfor %}</tr>{% for r in rows %}<tr>{% for v in r.values() %}<td>{{v}}{% endfor %}</tr>{% endfor %}</table>{% else %}<p>No data</p>{% endif %}{% endfor %}
+{% endblock %}

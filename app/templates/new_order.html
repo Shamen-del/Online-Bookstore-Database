@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h2>New order</h2><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% if not is_cust %}<label>Customer <select name="customer_id">{% for c in customers %}<option value="{{c.customer_id}}">{{c.full_name}}</option>{% endfor %}</select></label>{% endif %}
+<table><tr><th>Book<th>Price<th>In stock<th>Quantity</tr>
+{% for b in books %}<tr><td>{{b.title}}<td>{{b.price}}<td>{{b.stock_qty}}<td><input type="number" name="qty_{{b.book_id}}" min="0" max="{{b.stock_qty}}"></tr>{% endfor %}</table>
+<button>Place order</button></form>
+{% endblock %}

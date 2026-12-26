@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h2>Invoice #{{o.invoice_id}} for order #{{o.order_id}}</h2>
+<p>{{o.full_name}}, {{o.phone}}, {{o.address}}<br>Issued {{o.issued_at.strftime('%Y-%m-%d')}}. Status: <b>{{o.status}}</b></p>
+<table><tr><th>Book<th>Qty<th>Unit price<th>Amount</tr>{% for i in items %}<tr><td>{{i.title}}<td>{{i.quantity}}<td>{{i.unit_price}}<td>{{i.amount}}</tr>{% endfor %}
+<tr><th colspan="3">Total<th>{{o.total}}</tr><tr><th colspan="3">Paid<th>{{o.paid}}</tr><tr><th colspan="3">Balance<th>{{ 0 if o.status=='cancelled' else o.total-o.paid }}</tr></table>
+{% if payments %}<h3>Payments</h3><table><tr><th>Date<th>Method<th>Amount</tr>{% for p in payments %}<tr><td>{{p.paid_at.strftime('%Y-%m-%d %H:%M')}}<td>{{p.method}}<td>{{p.amount}}</tr>{% endfor %}</table>{% endif %}
+{% set staff = g.user.role in ('admin','clerk') %}
+{% if staff and o.status=='new' %}<form method="post" action="{{url_for('pay',order_id=o.order_id)}}"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input name="amount" type="number" step="0.01" min="0.01" value="{{o.total-o.paid}}" required><select name="method"><option>cash<option>card<option>transfer</select><button>Record payment</button></form>{% endif %}
+{% set next = [] %}
+{% if staff and o.status=='paid' %}{% set next=['shipped'] %}{% elif staff and o.status=='shipped' %}{% set next=['completed'] %}{% elif o.status=='new' and o.paid==0 %}{% set next=['cancelled'] %}{% endif %}
+{% for s in next %}<form method="post" action="{{url_for('status',order_id=o.order_id)}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="status" value="{{s}}"><button>Mark {{s}}</button></form>{% endfor %}
+{% endblock %}

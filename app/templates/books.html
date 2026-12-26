@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h2>Catalogue</h2><form><input name="s" value="{{s}}" placeholder="Title, author or category"><button>Search</button></form>
+{% set edit = g.user and g.user.role in ('admin','inventory') %}
+{% if edit %}<p><a href="{{url_for('book_form')}}">+ Add book</a></p>{% endif %}
+<table><tr><th>Title<th>Authors<th>Category<th>Publisher<th>Price<th>Stock{% if edit %}<th>{% endif %}</tr>
+{% for b in books %}<tr><td>{{b.title}}{% if not b.is_active %} (hidden){% endif %}<td>{{b.authors}}<td>{{b.category}}<td>{{b.publisher}}<td>{{b.price}}<td>{{b.stock_qty}}
+{% if edit %}<td><a href="{{url_for('book_form',book_id=b.book_id)}}">Edit</a>{% endif %}</tr>{% endfor %}</table>
+{% endblock %}

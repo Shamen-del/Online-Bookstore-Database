@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookstore</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:0;background:#f7f5f0;color:#222}
+nav{background:#234;padding:10px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a,nav span{color:#fff;text-decoration:none}main{max-width:960px;margin:24px auto;padding:0 16px}
+table{border-collapse:collapse;width:100%;background:#fff;margin-bottom:24px}
+th,td{border:1px solid #ddd;padding:6px 10px;text-align:left}th{background:#eee}
+input,select,button{font:inherit;padding:6px;margin:2px}button{cursor:pointer}
+.msg{padding:10px;background:#e4f3e4;margin-bottom:12px}.error{background:#fbe0e0}
+</style>
+<nav><a href="{{url_for('books')}}"><b>📚 Bookstore</b></a>
+{% if g.user %}{% set r=g.user.role %}
+ {% if r!='inventory' %}<a href="{{url_for('orders')}}">Orders</a><a href="{{url_for('new_order')}}">New order</a>{% endif %}
+ {% if r in ('admin','clerk') %}<a href="{{url_for('customers')}}">Customers</a>{% endif %}
+ {% if r in ('admin','inventory') %}<a href="{{url_for('stock')}}">Stock</a>{% endif %}
+ {% if r=='admin' %}<a href="{{url_for('reports')}}">Reports</a><a href="{{url_for('users')}}">Users</a>{% endif %}
+ <span style="margin-left:auto">{{g.user.full_name}} ({{r}})</span>
+ <form method="post" action="{{url_for('logout')}}" style="margin:0"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Log out</button></form>
+{% else %}<a href="{{url_for('login')}}">Log in</a><a href="{{url_for('register')}}">Register</a>{% endif %}
+</nav><main>
+{% for cat,m in get_flashed_messages(with_categories=true) %}<div class="msg {{cat}}">{{m}}</div>{% endfor %}
+{% block body %}{% endblock %}</main>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h2>Customers</h2><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}"><input name="full_name" placeholder="Full name" required>
+<input name="phone" placeholder="Phone" required><input name="address" placeholder="Address" required><button>Register</button></form>
+<table><tr><th>Name<th>Phone<th>Address<th></tr>{% for c in customers %}<tr><td>{{c.full_name}}<td>{{c.phone}}<td>{{c.address}}<td><a href="{{url_for('edit_customer',customer_id=c.customer_id)}}">Edit</a></tr>{% endfor %}</table>
+{% endblock %}

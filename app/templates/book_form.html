@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h2>Book</h2><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% for n,l in [('isbn','ISBN'),('title','Title'),('authors','Authors (comma separated)'),('publisher','Publisher'),('category','Category'),('price','Price'),('reorder_level','Reorder level')] %}
+<p><label>{{l}}<br><input name="{{n}}" value="{{book[n] if book[n] is not none else ''}}" size="50" required></label>{% endfor %}
+<p><label><input type="checkbox" name="is_active" {% if book.is_active %}checked{% endif %}> On sale</label><p><button>Save</button></form>
+{% endblock %}

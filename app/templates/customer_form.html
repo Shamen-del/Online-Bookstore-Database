@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h2>Edit customer</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% for n in ['full_name','phone','address'] %}<p><label>{{n.replace('_',' ')}}<br><input name="{{n}}" value="{{c[n]}}" size="40" required></label>{% endfor %}
+<p><button>Save</button></form>{% endblock %}

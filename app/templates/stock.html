@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h2>Stock</h2><form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}"><select name="book_id">{% for b in books %}<option value="{{b.book_id}}">{{b.title}} ({{b.stock_qty}})</option>{% endfor %}</select>
+<select name="reason"><option value="supply">Supply (add)</option><option value="writeoff">Write-off (remove)</option></select>
+<input name="quantity" type="number" min="1" required><button>Apply</button></form>
+<h3>Movement history</h3><table><tr><th>When<th>Book<th>Change<th>Reason<th>Order<th>By</tr>
+{% for m in moves %}<tr><td>{{m.moved_at.strftime('%Y-%m-%d %H:%M')}}<td>{{m.title}}<td>{{m.change}}<td>{{m.reason}}<td>{{m.order_id or ''}}<td>{{m.full_name}}</tr>{% endfor %}</table>
+{% endblock %}

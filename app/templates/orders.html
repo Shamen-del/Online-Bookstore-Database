@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h2>Order history</h2><table><tr><th>Order<th>Date<th>Customer<th>Status<th>Total<th>Paid</tr>
+{% for o in orders %}<tr><td><a href="{{url_for('order',order_id=o.order_id)}}">#{{o.order_id}}</a><td>{{o.issued_at.strftime('%Y-%m-%d')}}<td>{{o.full_name}}<td>{{o.status}}<td>{{o.total}}<td>{{o.paid}}</tr>
+{% else %}<tr><td colspan="6">No orders yet</tr>{% endfor %}</table>
+{% endblock %}
