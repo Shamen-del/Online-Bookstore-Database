@@ -1,5 +1,5 @@
 # Online Bookstore Management System
-**Author:** Shamen Kalmurzaev 
+**Author:** Shamen Kalmurzaev  
 **University:** American University of Central Asia (AUCA)  
 **Course:** Databases  
 **DBMS:** PostgreSQL
@@ -14,7 +14,7 @@ Python (Flask) + PostgreSQL. Database course project.
    - macOS/Linux: `export DATABASE_URL=postgresql://postgres:PASSWORD@localhost/bookstore`
    - Windows PowerShell: `$env:DATABASE_URL="postgresql://postgres:PASSWORD@localhost/bookstore"`
 5. `python app/seed.py` (**erases** the database's public schema, then loads demo data)
-6. `python app/app.py` and open http://localhost:5000
+6. `python app/app.py` and open http://localhost:5001
 
 Demo logins (password `demo12345`): admin@book.test, inventory@book.test, clerk@book.test, customer@book.test
 
