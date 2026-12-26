@@ -1,4 +1,9 @@
 # Online Bookstore Management System
+**Author:** Shamen Kalmurzaev 
+**University:** American University of Central Asia (AUCA)  
+**Course:** Databases  
+**DBMS:** PostgreSQL
+
 Python (Flask) + PostgreSQL. Database course project.
 
 ## Run it
